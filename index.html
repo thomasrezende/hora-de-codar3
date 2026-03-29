@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atividades de Lógica de Programação</title>
+</head>
+<body>
+
+  <h1>Atividades de Lógica de Programação</h1>
+
+  <h2>Atividade 1 - Bomba Relógio</h2>
+  <button onclick="atividade1()">Executar</button>
+  <p id="out1"></p>
+
+  <script>
+    // 1 - Crie uma bomba relógio cuja contagem regressiva vá de 30 a 0. No final escreva "EXPLOSÃO".
+    function atividade1() {
+      var resultado = "";
+
+      for (var i = 30; i >= 0; i--) {
+        resultado += i + "... ";
+      }
+
+      resultado += "EXPLOSÃO!";
+      document.getElementById("out1").textContent = resultado;
+    }
+  </script>
+
+  <h2>Atividade 2 - Divisão com Validação</h2>
+  <button onclick="atividade2()">Executar</button>
+  <p id="out2"></p>
+
+  <script>
+    // 2 - Leia 2 valores. O segundo não pode ser zero ou negativo. Imprima o resultado da divisão do primeiro pelo segundo.
+    function atividade2() {
+      var valor1 = parseFloat(prompt("Digite o primeiro valor:"));
+
+      var valor2;
+      do {
+        valor2 = parseFloat(prompt("Digite o segundo valor (deve ser maior que zero):"));
+        if (valor2 <= 0) {
+          alert("Valor inválido! O segundo valor deve ser maior que zero.");
+        }
+      } while (valor2 <= 0);
+
+      var resultado = valor1 / valor2;
+      document.getElementById("out2").textContent = valor1 + " / " + valor2 + " = " + resultado;
+    }
+  </script>
+
+  <h2>Atividade 3 - Ordem Decrescente</h2>
+  <button onclick="atividade3()">Executar</button>
+  <p id="out3"></p>
+
+  <script>
+    // 3 - Imprima os números de 1 (inclusive) a 10 (inclusive) em ordem decrescente.
+    function atividade3() {
+      var resultado = "";
+
+      for (var i = 10; i >= 1; i--) {
+        resultado += i;
+        if (i > 1) resultado += ", ";
+      }
+
+      document.getElementById("out3").textContent = resultado;
+    }
+  </script>
+
+  <h2>Atividade 4 - Média entre 15 e 100</h2>
+  <button onclick="atividade4()">Executar</button>
+  <p id="out4"></p>
+
+  <script>
+    // 4 - Calcule e escreva a média aritmética dos números inteiros entre 15 (inclusive) e 100 (inclusive).
+    function atividade4() {
+      var soma = 0;
+      var quantidade = 0;
+
+      for (var i = 15; i <= 100; i++) {
+        soma += i;
+        quantidade++;
+      }
+
+      var media = soma / quantidade;
+      document.getElementById("out4").textContent = "Média: " + media;
+    }
+  </script>
+
+  <h2>Atividade 5 - Média entre dois valores informados</h2>
+  <button onclick="atividade5()">Executar</button>
+  <p id="out5"></p>
+
+  <script>
+    // 5 - Calcule a média aritmética dos dois números informados e todos os inteiros entre eles. O primeiro sempre será menor que o segundo.
+    function atividade5() {
+      var n1 = parseInt(prompt("Digite o primeiro número (menor):"));
+      var n2 = parseInt(prompt("Digite o segundo número (maior):"));
+
+      var soma = 0;
+      var quantidade = 0;
+
+      for (var i = n1; i <= n2; i++) {
+        soma += i;
+        quantidade++;
+      }
+
+      var media = soma / quantidade;
+      document.getElementById("out5").textContent = "Média de " + n1 + " a " + n2 + ": " + media;
+    }
+  </script>
+
+  <h2>Atividade 6 - Média de Alunos com Repetição</h2>
+  <button onclick="atividade6()">Executar</button>
+  <p id="out6"></p>
+
+  <script>
+    // 6 - Leia 2 notas, calcule a média (aprovação >= 9,5). Pergunte se deseja calcular outro aluno (S/N). Ao encerrar, exiba a quantidade de aprovados.
+    function atividade6() {
+      var aprovados = 0;
+      var continuar = "S";
+      var log = "";
+
+      while (continuar.toUpperCase() === "S") {
+        var nota1 = parseFloat(prompt("Digite a 1ª nota do aluno:"));
+        var nota2 = parseFloat(prompt("Digite a 2ª nota do aluno:"));
+        var media = (nota1 + nota2) / 2;
+
+        if (media >= 9.5) {
+          aprovados++;
+          log += "Média: " + media + " - APROVADO\n";
+        } else {
+          log += "Média: " + media + " - REPROVADO\n";
+        }
+
+        continuar = prompt("Calcular a média de outro aluno? S/N");
+      }
+
+      log += "Total de alunos aprovados: " + aprovados;
+      document.getElementById("out6").textContent = log;
+    }
+  </script>
+
+  <h2>Atividade 7 - 6 Notas com Validação</h2>
+  <button onclick="atividade7()">Executar</button>
+  <p id="out7"></p>
+
+  <script>
+    // 7 - Leia 6 notas (0 a 10), rejeitando valores inválidos. Calcule e imprima a média simples.
+    function atividade7() {
+      var soma = 0;
+
+      for (var i = 1; i <= 6; i++) {
+        var nota;
+        do {
+          nota = parseFloat(prompt("Digite a nota " + i + " (de 0 a 10):"));
+          if (nota < 0 || nota > 10 || isNaN(nota)) {
+            alert("Nota inválida! Digite um valor entre 0 e 10.");
+          }
+        } while (nota < 0 || nota > 10 || isNaN(nota));
+
+        soma += nota;
+      }
+
+      var media = soma / 6;
+      document.getElementById("out7").textContent = "Média: " + media;
+    }
+  </script>
+
+  <h2>Atividade 8 - Imprimir de 1 até N</h2>
+  <button onclick="atividade8()">Executar</button>
+  <p id="out8"></p>
+
+  <script>
+    // 8 - Leia um valor N e imprima todos os inteiros entre 1 (inclusive) e N (inclusive). N será sempre maior que zero.
+    function atividade8() {
+      var n = parseInt(prompt("Digite o valor de N:"));
+      var resultado = "";
+
+      for (var i = 1; i <= n; i++) {
+        resultado += i;
+        if (i < n) resultado += ", ";
+      }
+
+      document.getElementById("out8").textContent = resultado;
+    }
+  </script>
+
+  <h2>Atividade 9 - 10 Primeiros Inteiros Maiores que 100</h2>
+  <button onclick="atividade9()">Executar</button>
+  <p id="out9"></p>
+
+  <script>
+    // 9 - Imprima os 10 primeiros números inteiros maiores que 100.
+    function atividade9() {
+      var resultado = "";
+      var contador = 0;
+      var numero = 101;
+
+      while (contador < 10) {
+        resultado += numero;
+        contador++;
+        if (contador < 10) resultado += ", ";
+        numero++;
+      }
+
+      document.getElementById("out9").textContent = resultado;
+    }
+  </script>
+
+  <h2>Atividade 10 - Intervalo 24 a 42</h2>
+  <button onclick="atividade10()">Executar</button>
+  <p id="out10"></p>
+
+  <script>
+    // 10 - Leia 10 valores e escreva quantos estão entre 24 e 42 (inclusive) e quantos estão fora deste intervalo.
+    function atividade10() {
+      var dentro = 0;
+      var fora = 0;
+
+      for (var i = 1; i <= 10; i++) {
+        var valor = parseFloat(prompt("Digite o " + i + "º valor:"));
+
+        if (valor >= 24 && valor <= 42) {
+          dentro++;
+        } else {
+          fora++;
+        }
+      }
+
+      document.getElementById("out10").textContent =
+        "Dentro do intervalo [24, 42]: " + dentro + " | Fora do intervalo: " + fora;
+    }
+  </script>
+
+  <h2>Atividade 11 - Tabuadas de 1 a N</h2>
+  <button onclick="atividade11()">Executar</button>
+  <pre id="out11"></pre>
+
+  <script>
+    // 11 - Imprima todas as tabuadas de 1 a N. N será informado pelo usuário.
+    function atividade11() {
+      var n = parseInt(prompt("Digite o valor de N:"));
+      var resultado = "";
+
+      for (var tabuada = 1; tabuada <= n; tabuada++) {
+        resultado += "Tabuada do " + tabuada + ":\n";
+        for (var i = 1; i <= 10; i++) {
+          resultado += tabuada + " x " + i + " = " + (tabuada * i) + "\n";
+        }
+        resultado += "\n";
+      }
+
+      document.getElementById("out11").textContent = resultado;
+    }
+  </script>
+
+</body>
+</html>
